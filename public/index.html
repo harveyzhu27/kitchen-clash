@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kitchen Clash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🍔 Kitchen Clash</h1>
+        <div id="user-panel" class="hidden">
+            Signed in as <strong id="user-name"></strong>
+            <button id="signout-button" class="small">Sign out</button>
+        </div>
+    </header>
+
+    <!-- ===== Home page (signed out) ===== -->
+    <section id="home-page" class="page">
+        <div class="columns">
+            <div class="card">
+                <h2>How to play</h2>
+                <p>Kitchen Clash is a two-player <b>co-op</b> cooking game. You and your partner share one kitchen
+                    and have <b>3 minutes</b> to fill as many orders as you can. Reach the team target score to win!</p>
+                <h3>Recipes</h3>
+                <ul>
+                    <li><b>Salad</b>: chopped lettuce</li>
+                    <li><b>Burger</b>: bread + cooked meat</li>
+                    <li><b>Deluxe Burger</b>: bread + chopped lettuce + cooked meat</li>
+                </ul>
+                <p>Meat must be chopped first, then cooked on a stove. Don't leave it there too long or it burns!</p>
+                <h3>Controls</h3>
+                <ul>
+                    <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys: move</li>
+                    <li><kbd>E</kbd>: pick up / put down / plate / serve</li>
+                    <li><kbd>Space</kbd>: chop (press repeatedly at a chopping board)</li>
+                </ul>
+                <h3>Scoring</h3>
+                <p>Every action earns points for the chef who did it: chop +5, cook +5, plate +2, serve +20,
+                    burn −5. Your points add up to the team score.</p>
+            </div>
+            <div class="card">
+                <h2>Sign in</h2>
+                <form id="signin-form">
+                    <input id="signin-username" placeholder="Username" autocomplete="username">
+                    <input id="signin-password" type="password" placeholder="Password" autocomplete="current-password">
+                    <button type="submit">Sign in</button>
+                    <div id="signin-message" class="warning"></div>
+                </form>
+                <h2>Register</h2>
+                <form id="register-form">
+                    <input id="register-username" placeholder="Username (letters, numbers, _)">
+                    <input id="register-name" placeholder="Display name">
+                    <input id="register-password" type="password" placeholder="Password">
+                    <input id="register-confirm" type="password" placeholder="Confirm password">
+                    <button type="submit">Register</button>
+                    <div id="register-message" class="warning"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Lobby (signed in) ===== -->
+    <section id="lobby-page" class="page hidden">
+        <div class="columns">
+            <div class="card">
+                <h2>Online chefs</h2>
+                <ul id="online-list"></ul>
+                <button id="play-button">Find a partner</button>
+                <p id="queue-status"></p>
+            </div>
+            <div class="card">
+                <h2>Rankings</h2>
+                <table class="rankings"><thead><tr><th>#</th><th>Chef</th><th>Total pts</th><th>Best</th><th>Wins</th><th>Games</th></tr></thead>
+                    <tbody id="lobby-rankings"></tbody></table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Game play page ===== -->
+    <section id="game-page" class="page hidden">
+        <div id="hud">
+            <div id="hud-time">3:00</div>
+            <div id="hud-score">Team 0 / 150</div>
+            <div id="hud-players"></div>
+        </div>
+        <div id="orders"></div>
+        <div id="canvas-wrap">
+            <canvas id="game-canvas"></canvas>
+            <div id="cheat-label" class="hidden">CHEAT</div>
+            <div id="toasts"></div>
+        </div>
+        <p class="hint">WASD/arrows move · E pick up/put down/serve · Space chop · C cheat</p>
+    </section>
+
+    <!-- ===== Game over page ===== -->
+    <section id="gameover-page" class="page hidden">
+        <div class="card center">
+            <h2 id="result-title"></h2>
+            <p id="result-sub"></p>
+            <table class="stats"><thead><tr><th>Chef</th><th>Points</th><th>Share</th><th>Chopped</th><th>Cooked</th>
+                <th>Plated</th><th>Served</th><th>Burnt</th></tr></thead><tbody id="result-stats"></tbody></table>
+            <h3>Rankings</h3>
+            <table class="rankings"><thead><tr><th>#</th><th>Chef</th><th>Total pts</th><th>Best</th><th>Wins</th><th>Games</th></tr></thead>
+                <tbody id="gameover-rankings"></tbody></table>
+            <div class="buttons">
+                <button id="again-button">Play again</button>
+                <button id="home-button" class="secondary">Back to home</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="scripts/authentication.js"></script>
+    <script src="scripts/renderer.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/socket.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "jobu": {
+    "name": "jobu",
+    "password": "$argon2id$v=19$m=65536,t=3,p=4$28Q4hPTUTZveOLyCdSajKA$L0fvHXxNSOEuOAEk7LUhSX7zMwbIjfBqdWrs54wehUY"
+  },
+  "jobu2": {
+    "name": "jobu2",
+    "password": "$argon2id$v=19$m=65536,t=3,p=4$dTx8SzUMRYFnAeu8xhzNPg$dnsQifQDNDz3Tp3P8uIhG6u4HUPN+Yt4rnGbnXvh6tY"
+  }
+}
