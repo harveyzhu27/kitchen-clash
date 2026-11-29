@@ -107,6 +107,11 @@ class Game {
         this.teamScore += pts;
     }
     toast(text) {
+        const last = this.messages.at(-1);
+        if (last && last.text === text && Date.now() - last.t < 1000) {
+            last.t = Date.now();
+            return;
+        }
         this.messages.push({ text, t: Date.now() });
         if (this.messages.length > 4) this.messages.shift();
     }
@@ -151,14 +156,18 @@ class Game {
 
         if (CRATES[t.type]) {
             if (!held) p.holding = { kind: "ing", type: CRATES[t.type], state: "raw", progress: 0 };
-            else if (held.kind === "plate" && t.type === "B" && !held.contents.includes("bread")) {
-                held.contents.push("bread");          // grab bread straight onto a plate
-                p.stats.plated++; this.award(p, "plate");
-            }
+            else if (held.kind === "plate" && t.type === "B")
+                this.addToPlate(p, held, { kind: "ing", type: "bread", state: "raw" });
+            else if (held.kind === "plate" && t.type === "L")
+                this.addToPlate(p, held, { kind: "ing", type: "lettuce", state: "raw" });
+            else if (held.kind === "plate" && t.type === "M")
+                this.toast("Chop and cook meat before adding it to a plate");
+            else this.toast("Put down what you're holding before taking another ingredient");
             return;
         }
         if (t.type === "P") {
             if (!held) p.holding = { kind: "plate", contents: [] };
+            else this.toast("Put down what you're holding before taking a plate");
             return;
         }
         if (t.type === "T") {
@@ -167,7 +176,9 @@ class Game {
             return;
         }
         if (t.type === "W") {
-            if (held && held.kind === "plate" && held.contents.length) this.serve(p);
+            if (!held || held.kind !== "plate") this.toast("Put the dish on a plate before serving");
+            else if (!held.contents.length) this.toast("Add ingredients before serving");
+            else this.serve(p);
             return;
         }
         if (!HOLDERS.includes(t.type)) return;
@@ -177,26 +188,47 @@ class Game {
             p.holding = onTile;
             delete this.tiles[t.key];
         } else if (held && !onTile) {                // put down
-            if (t.type === "S" && !(held.kind === "ing" && held.type === "meat" && held.state !== "raw")) {
+            if (t.type === "S" && !(held.kind === "ing" && held.type === "meat" && held.state === "chopped")) {
                 this.toast("Only chopped meat goes on the stove");
                 return;
             }
-            if (t.type === "C" && held.kind !== "ing") return;
+            if (t.type === "C" && held.kind !== "ing") {
+                this.toast("Only ingredients go on the chopping board");
+                return;
+            }
             if (t.type === "S") held.cookOwner = p.username;
             this.tiles[t.key] = held;
             p.holding = null;
         } else if (held && onTile) {                 // combine onto a plate
-            if (held.kind === "plate" && plateable(onTile)) {
+            if (held.kind === "plate" && onTile.kind === "ing") {
                 if (this.addToPlate(p, held, onTile)) delete this.tiles[t.key];
-            } else if (onTile.kind === "plate" && plateable(held)) {
+            } else if (onTile.kind === "plate" && held.kind === "ing") {
                 if (this.addToPlate(p, onTile, held)) p.holding = null;
-            }
+            } else this.toast("Put ingredients on a plate to combine them");
         }
     }
 
     addToPlate(p, plate, item) {
+        if (!plateable(item)) {
+            if (item.type === "lettuce" && item.state === "raw")
+                this.toast("Chop lettuce before adding it to a plate");
+            else if (item.type === "meat" && item.state === "raw")
+                this.toast("Chop and cook meat before adding it to a burger");
+            else if (item.type === "meat" && item.state === "chopped")
+                this.toast("Cook meat before adding it to a burger");
+            else if (item.type === "meat" && item.state === "burnt")
+                this.toast("Burnt meat can't go on a burger");
+            return false;
+        }
         const key = ingredientKey(item);
-        if (plate.contents.includes(key) || plate.contents.length >= 3) return false;
+        if (plate.contents.includes(key)) {
+            this.toast(`This plate already has ${item.type}`);
+            return false;
+        }
+        if (plate.contents.length >= 3) {
+            this.toast("This plate is full");
+            return false;
+        }
         plate.contents.push(key);
         p.stats.plated++;
         this.award(p, "plate");
@@ -224,9 +256,23 @@ class Game {
         const p = this.player(username);
         if (!p || this.over) return;
         const t = this.facingTile(p);
+        if (t.type !== "C") {
+            this.toast("Face a chopping board to chop");
+            return;
+        }
         const item = this.tiles[t.key];
-        if (t.type !== "C" || !item || item.kind !== "ing") return;
-        if (item.state !== "raw" || item.type === "bread") return;
+        if (!item || item.kind !== "ing") {
+            this.toast("Put raw meat or lettuce on the chopping board first");
+            return;
+        }
+        if (item.type === "bread") {
+            this.toast("Bread doesn't need chopping");
+            return;
+        }
+        if (item.state !== "raw") {
+            this.toast("That ingredient is already prepared");
+            return;
+        }
         item.progress += p.cheat ? 1 : SETTINGS.chopStep;
         if (item.progress >= 1) {
             item.state = "chopped";

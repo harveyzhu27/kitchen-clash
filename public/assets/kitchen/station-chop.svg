@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bread" x2="0" y2="1">
+      <stop stop-color="#f6d28a" />
+      <stop offset="1" stop-color="#d38b47" />
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#899a98" />
+      <stop offset="1" stop-color="#445b5b" />
+    </linearGradient>
+  </defs>
+  <rect x="7" y="10" width="50" height="44" rx="7" fill="#ad6f3b" stroke="#714629" stroke-width="3" />
+  <rect x="11" y="13" width="42" height="36" rx="5" fill="#f2ca88" stroke="#cc9657" stroke-width="2" />
+  <path d="m24 22 20 19" stroke="#765243" stroke-width="3" stroke-linecap="round" />
+  <path d="m19 22 10 10 5-5-10-10c-3-3-8 2-5 5Z" fill="#eef3ef" stroke="#667876" stroke-width="2" />
+  <circle cx="46" cy="47" r="2" fill="#ad6f3b" />
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bun" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f8d78c" />
+      <stop offset="1" stop-color="#d58d4b" />
+    </linearGradient>
+    <linearGradient id="patty" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#aa6847" />
+      <stop offset="1" stop-color="#70402f" />
+    </linearGradient>
+    <g id="plate">
+      <ellipse cx="32" cy="43" rx="27" ry="14" fill="#a6b6ae" opacity=".5" />
+      <ellipse cx="32" cy="37" rx="27" ry="14" fill="#fffdf4" stroke="#7f9a94" stroke-width="2.5" />
+      <ellipse cx="32" cy="37" rx="20" ry="9" fill="#e8efe7" stroke="#c5d4cb" stroke-width="1.5" />
+    </g>
+    <g id="burger">
+      <path d="M12 43h40v4c0 4-3 6-7 6H19c-4 0-7-2-7-6Z" fill="#c98243" stroke="#7b492d" stroke-width="2" />
+      <path d="M8 34c9 2 38 2 48 0l-2 10c-10 3-34 3-44 0Z" fill="url(#patty)" stroke="#5d352b" stroke-width="2" stroke-linejoin="round" />
+      <path d="M12 41c12 2 28 2 40 0" fill="none" stroke="#ce8a5a" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M11 31c1-12 8-18 21-18s20 6 21 18c0 3-2 4-5 4H16c-3 0-5-1-5-4Z" fill="url(#bun)" stroke="#92582f" stroke-width="2.5" />
+      <path d="m22 23 2 1m9-5 2 1m9 5 2 1m-16 4 2 1" stroke="#fff1bd" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M17 32h30" stroke="#ffe5a2" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+  </defs>
+  <g>
+    <path d="M13 22c7-7 15-5 19 2 6-9 16-8 20-1 5 9-3 14-7 18-8 9-19 9-27 1-8-7-13-12-5-20Z" fill="#4f9d53" stroke="#286e3e" stroke-width="2.5" />
+    <path d="M19 21c0 8 3 12 10 18m11-20c-4 9-5 14-2 23m-19-4c7-5 17-5 26-1" fill="none" stroke="#a9d87d" stroke-width="2" stroke-linecap="round" />
+  </g>
+</svg>

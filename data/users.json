@@ -6,5 +6,13 @@
   "jobu2": {
     "name": "jobu2",
     "password": "$argon2id$v=19$m=65536,t=3,p=4$dTx8SzUMRYFnAeu8xhzNPg$dnsQifQDNDz3Tp3P8uIhG6u4HUPN+Yt4rnGbnXvh6tY"
+  },
+  "ashlie": {
+    "name": "ashlie",
+    "password": "$argon2id$v=19$m=65536,t=3,p=4$p7hKvet61Q7nXzWkm/242A$u0TJ4BdHBwEigQ3p9PIpz4kWL1pVGlVbRDLRHhsx61M"
+  },
+  "bot": {
+    "name": "bot",
+    "password": "$argon2id$v=19$m=65536,t=3,p=4$My0MJO6qK1kALnfx0hJxdg$Q5zutmxBMwttN/Jo6LJ/K1RQmT3sdkcXn9XGwNYwRqQ"
   }
 }

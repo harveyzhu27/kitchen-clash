@@ -2,12 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <title>Kitchen Clash</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>🍔 Kitchen Clash</h1>
+        <h1 class="brand"><img src="assets/kitchen/logo-burger.svg" alt="" width="44" height="44"><span>Kitchen Clash</span></h1>
         <div id="user-panel" class="hidden">
             Signed in as <strong id="user-name"></strong>
             <button id="signout-button" class="small">Sign out</button>
@@ -16,29 +20,29 @@
 
     <!-- ===== Home page (signed out) ===== -->
     <section id="home-page" class="page">
+        <div class="home-intro">
+            <h2>Two chefs, one kitchen.</h2>
+            <p>Work together to cook and serve orders before the three-minute shift ends.</p>
+        </div>
         <div class="columns">
-            <div class="card">
+            <div class="card guide-card">
                 <h2>How to play</h2>
                 <p>Kitchen Clash is a two-player <b>co-op</b> cooking game. You and your partner share one kitchen
                     and have <b>3 minutes</b> to fill as many orders as you can. Reach the team target score to win!</p>
                 <h3>Recipes</h3>
-                <ul>
-                    <li><b>Salad</b>: chopped lettuce</li>
-                    <li><b>Burger</b>: bread + cooked meat</li>
-                    <li><b>Deluxe Burger</b>: bread + chopped lettuce + cooked meat</li>
-                </ul>
-                <p>Meat must be chopped first, then cooked on a stove. Don't leave it there too long or it burns!</p>
+                <div class="recipe-list">
+                    <div class="recipe"><b>Salad</b><span>Chopped lettuce</span></div>
+                    <div class="recipe"><b>Burger</b><span>Bread + cooked meat</span></div>
+                    <div class="recipe"><b>Deluxe burger</b><span>Bread + chopped lettuce + cooked meat</span></div>
+                </div>
+                <p>Chop lettuce before plating it. Meat must be chopped first, then cooked on a stove. Don't leave meat on the stove too long or it burns!</p>
                 <h3>Controls</h3>
-                <ul>
-                    <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys: move</li>
-                    <li><kbd>E</kbd>: pick up / put down / plate / serve</li>
-                    <li><kbd>Space</kbd>: chop (press repeatedly at a chopping board)</li>
-                </ul>
+                <div class="controls-list"><div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> Move around</div><div><span><kbd>E</kbd></span> Pick up, plate & serve</div><div><span><kbd>Space</kbd></span> Chop at the board</div><div><span><kbd>C</kbd></span> Toggle cheat mode</div></div>
                 <h3>Scoring</h3>
                 <p>Every action earns points for the chef who did it: chop +5, cook +5, plate +2, serve +20,
                     burn −5. Your points add up to the team score.</p>
             </div>
-            <div class="card">
+            <div class="card auth-card">
                 <h2>Sign in</h2>
                 <form id="signin-form">
                     <input id="signin-username" placeholder="Username" autocomplete="username">
@@ -46,7 +50,7 @@
                     <button type="submit">Sign in</button>
                     <div id="signin-message" class="warning"></div>
                 </form>
-                <h2>Register</h2>
+                <h2 class="register-title">Register</h2>
                 <form id="register-form">
                     <input id="register-username" placeholder="Username (letters, numbers, _)">
                     <input id="register-name" placeholder="Display name">
@@ -61,6 +65,7 @@
 
     <!-- ===== Lobby (signed in) ===== -->
     <section id="lobby-page" class="page hidden">
+        <div class="page-heading"><h2>Find your sous-chef.</h2><p>Team up with another online chef and get cooking.</p></div>
         <div class="columns">
             <div class="card">
                 <h2>Online chefs</h2>
@@ -78,15 +83,17 @@
 
     <!-- ===== Game play page ===== -->
     <section id="game-page" class="page hidden">
+        <div id="cheat-banner" class="hidden"><strong>⚡ CHEAT MODE ACTIVE</strong><span>Instant prep for cheating chef · no burning · frozen order timers</span><span><kbd>C</kbd> to turn off</span></div>
         <div id="hud">
-            <div id="hud-time">3:00</div>
-            <div id="hud-score">Team 0 / 150</div>
+            <div class="hud-cell"><small>TIME LEFT</small><div id="hud-time">3:00</div></div>
+            <div class="hud-cell hud-score-cell"><small>TEAM SCORE</small><div id="hud-score">Team 0 / 150</div></div>
             <div id="hud-players"></div>
         </div>
+        <div class="orders-heading"><span>ORDERS UP</span><small>Serve before the timer runs out</small></div>
         <div id="orders"></div>
         <div id="canvas-wrap">
             <canvas id="game-canvas"></canvas>
-            <div id="cheat-label" class="hidden">CHEAT</div>
+            <div id="cheat-label" class="hidden">⚡ CHEAT ON</div>
             <div id="toasts"></div>
         </div>
         <p class="hint">WASD/arrows move · E pick up/put down/serve · Space chop · C cheat</p>
@@ -95,6 +102,7 @@
     <!-- ===== Game over page ===== -->
     <section id="gameover-page" class="page hidden">
         <div class="card center">
+            <img class="result-burger" src="assets/kitchen/logo-burger.svg" alt="" width="74" height="74">
             <h2 id="result-title"></h2>
             <p id="result-sub"></p>
             <table class="stats"><thead><tr><th>Chef</th><th>Points</th><th>Share</th><th>Chopped</th><th>Cooked</th>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bread" x2="0" y2="1">
+      <stop stop-color="#f6d28a" />
+      <stop offset="1" stop-color="#d38b47" />
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#899a98" />
+      <stop offset="1" stop-color="#445b5b" />
+    </linearGradient>
+  </defs>
+  <path d="M10 34c0-12 8-20 22-20s22 8 22 20v12c0 4-3 7-7 7H17c-4 0-7-3-7-7Z" fill="url(#bread)" stroke="#84512f" stroke-width="3" />
+  <path d="M11 36h42M19 27l3 7m9-11 2 8m10-4-2 7" fill="none" stroke="#fff0bd" stroke-width="3" stroke-linecap="round" />
+</svg>

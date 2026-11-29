@@ -21,7 +21,7 @@ const Socket = (function () {
             latest = state;
             UI.renderHUD(state);
             const mine = state.players.find(p => p.username === me());
-            UI.setCheat(mine && mine.cheat);
+            UI.setCheat(state.players.some(p => p.cheat), mine && mine.cheat);
         });
 
         socket.on("game over", (results) => {

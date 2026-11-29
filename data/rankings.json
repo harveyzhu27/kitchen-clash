@@ -1,1 +1,18 @@
-{}
+{
+  "bot": {
+    "name": "bot",
+    "games": 8,
+    "wins": 0,
+    "totalPoints": 99,
+    "bestPoints": 43,
+    "mvps": 5
+  },
+  "ashlie": {
+    "name": "ashlie",
+    "games": 8,
+    "wins": 0,
+    "totalPoints": 14,
+    "bestPoints": 14,
+    "mvps": 1
+  }
+}

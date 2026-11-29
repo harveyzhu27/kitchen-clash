@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <g id="hat">
+      <path d="M21 19c-7-7-2-16 6-14 4-5 12-4 15 1 9-1 12 9 5 15v6H21Z" fill="#fffef5" stroke="#66746d" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M21 22h26v6H21Z" fill="#e1ebe5" stroke="#66746d" stroke-width="2" />
+      <path d="M28 9v10m8-11v11" stroke="#d5e0d8" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <g id="face">
+      <ellipse cx="32" cy="32" rx="12" ry="11" fill="#e6ae82" stroke="#7c5948" stroke-width="2.5" />
+      <path d="M23 36c3 5 14 5 18 0" fill="none" stroke="#b77760" stroke-width="1.5" stroke-linecap="round" />
+      <circle cx="27" cy="31" r="1.5" fill="#3f3935" />
+      <circle cx="37" cy="31" r="1.5" fill="#3f3935" />
+      <path d="M31 35h2" stroke="#8d594c" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+  </defs>
+  <g>
+    <ellipse cx="32" cy="58" rx="18" ry="5" fill="#233a36" opacity=".28" />
+    <path d="M23 47v10m18-10v10" stroke="#394745" stroke-width="7" stroke-linecap="round" />
+    <path d="M18 39c-3 0-5 4-4 8l7 5 6-5m19-8c3 0 5 4 4 8l-7 5-6-5" fill="#dfaa81" stroke="#7c5948" stroke-width="2" stroke-linejoin="round" />
+    <path d="M17 45c0-9 6-14 15-14s15 5 15 14v9H17Z" fill="#dd6647" stroke="#803f34" stroke-width="2.5" />
+    <path d="M24 43h16l-2 11H26Z" fill="#fffaf0" stroke="#b9bbb0" stroke-width="2" />
+    <path d="M30 43v11" stroke="#d9d9ca" stroke-width="2" />
+    <circle cx="32" cy="46" r="2" fill="#cf7658" />
+    <use href="#face" />
+    <use href="#hat" />
+  </g>
+</svg>

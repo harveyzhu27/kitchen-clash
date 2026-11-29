@@ -24,8 +24,8 @@ Open http://localhost:8000 in two different browsers, or a normal window plus an
 
 ## Gameplay
 - Meat: crate → chopping board (press Space 5×) → stove (cooks in 5 s, burns 8 s later)
-- Lettuce: crate → chopping board
-- Plate: take a plate, then press E at counters, the stove or the bread crate to add ingredients. Serve at the yellow window.
+- Lettuce: crate → chopping board (press Space 5×) → plate
+- Plate: take a plate, then press E at counters, the stove, or the bread crate to add ingredients. Serve at the yellow window.
 - Recipes: Salad (lettuce), Burger (bread + meat), Deluxe Burger (bread + lettuce + meat)
 - Points: chop +5, cook +5, plate +2, serve +20, burn −5. The team wins at 150 points within 3 minutes.
 - Cheat (C): instant chopping and cooking, no burning, order timers frozen.

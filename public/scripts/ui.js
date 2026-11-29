@@ -5,6 +5,7 @@ const UI = (function () {
         "Burger": "bread + cooked meat",
         "Deluxe Burger": "bread + lettuce + meat"
     };
+    const ORDER_ICON = { "Burger": "burger", "Salad": "salad", "Deluxe Burger": "deluxe" };
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -43,20 +44,25 @@ const UI = (function () {
         $("hud-players").innerHTML = state.players.map(p =>
             `<span style="color:${p.color}">${esc(p.name)}: ${p.points}</span>`).join("");
         $("orders").innerHTML = state.orders.map(o =>
-            `<div class="order"><b>${o.name}</b><div class="need">${RECIPES[o.name]}</div>
+            `<div class="order"><div class="order-title"><b>${o.name}</b><span class="order-art ${ORDER_ICON[o.name]}" aria-hidden="true"></span></div><div class="need">${RECIPES[o.name]}</div>
              <div class="bar"><div style="width:${Math.max(0, o.timeLeft / o.total * 100)}%;
              background:${o.timeLeft < 15 ? "#e74c3c" : "#4caf50"}"></div></div></div>`).join("");
         $("toasts").innerHTML = state.messages.map(m => `<div>${esc(m)}</div>`).join("<br>");
     }
 
-    function setCheat(on) { $("cheat-label").classList.toggle("hidden", !on); }
+    function setCheat(on, mine) {
+        $("cheat-label").classList.toggle("hidden", !on);
+        $("cheat-banner").classList.toggle("hidden", !on);
+        $("game-page").classList.toggle("cheat-active", !!on);
+        $("cheat-banner").lastElementChild.innerHTML = mine ? "<kbd>C</kbd> to turn off" : "Teammate activated";
+    }
 
     function renderGameOver(r) {
         if (r.quitter) {
             $("result-title").textContent = "Game ended";
             $("result-sub").textContent = `${r.quitter} left the game. This match wasn't recorded.`;
         } else {
-            $("result-title").textContent = r.win ? "🎉 You win!" : "😓 You lose";
+            $("result-title").textContent = r.win ? "You win!" : "You lose";
             $("result-sub").textContent = `Team score ${r.teamScore} / ${r.target} · Orders missed: ${r.ordersMissed}`;
         }
         $("result-stats").innerHTML = r.players.map(p =>
