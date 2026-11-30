@@ -39,6 +39,10 @@ function containWordCharsOnly(text) {
 }
 
 // ---------- Account endpoints ----------
+const activeTabs = new Map(); // username -> tab ID
+const SIGNED_IN_ELSEWHERE = "This user is already signed in on a different tab or browser.";
+const tabId = req => req.get("X-Tab-Id");
+
 app.post("/register", async (req, res) => {
     const { username, name, password } = req.body || {};
     const users = readJSON(USERS_FILE);
@@ -66,6 +70,12 @@ app.post("/signin", async (req, res) => {
     if (!(username in users) || !(await argon2.verify(users[username].password, password || ""))) {
         return res.json({ status: "error", error: "Incorrect username or password." });
     }
+    const tab = tabId(req);
+    if (!tab) return res.json({ status: "error", error: "Please reload the page and try again." });
+    if (activeTabs.has(username) && activeTabs.get(username) !== tab) {
+        return res.json({ status: "error", error: SIGNED_IN_ELSEWHERE });
+    }
+    activeTabs.set(username, tab);
     const user = { username, name: users[username].name };
     req.session.user = user;
     res.json({ status: "success", user });
@@ -73,10 +83,21 @@ app.post("/signin", async (req, res) => {
 
 app.get("/validate", (req, res) => {
     if (!req.session.user) return res.json({ status: "error", error: "You have not signed in." });
+    const username = req.session.user.username;
+    const tab = tabId(req);
+    if (!tab || (activeTabs.has(username) && activeTabs.get(username) !== tab)) {
+        return res.json({ status: "error", error: SIGNED_IN_ELSEWHERE });
+    }
+    activeTabs.set(username, tab);
     res.json({ status: "success", user: req.session.user });
 });
 
 app.get("/signout", (req, res) => {
+    const username = req.session.user?.username;
+    if (username && activeTabs.has(username) && activeTabs.get(username) !== tabId(req)) {
+        return res.json({ status: "error", error: SIGNED_IN_ELSEWHERE });
+    }
+    if (username && activeTabs.get(username) === tabId(req)) activeTabs.delete(username);
     delete req.session.user;
     res.json({ status: "success" });
 });
@@ -179,13 +200,29 @@ io.on("connection", (socket) => {
     const user = socket.request.session.user;
     if (!user) return socket.disconnect();
     const { username } = user;
+    const tab = socket.handshake.auth?.tabId;
+    if (!tab || (activeTabs.has(username) && activeTabs.get(username) !== tab)) {
+        socket.emit("session error", SIGNED_IN_ELSEWHERE);
+        return socket.disconnect(true);
+    }
+    activeTabs.set(username, tab);
 
-    // Only keep one connection per user
-    if (online[username] && online[username].socketId !== socket.id) {
-        const old = io.sockets.sockets.get(online[username].socketId);
+    const previous = online[username];
+    online[username] = previous && previous.tabId === tab
+        ? { ...previous, socketId: socket.id }
+        : { name: user.name, tabId: tab, socketId: socket.id, status: "idle" };
+    if (previous && previous.socketId !== socket.id) {
+        const old = io.sockets.sockets.get(previous.socketId);
         if (old) old.disconnect();
     }
-    online[username] = { name: user.name, socketId: socket.id, status: "idle" };
+    if (online[username].gameId) {
+        const game = games[online[username].gameId];
+        if (game) {
+            socket.join(game.id);
+            socket.emit("game start", { map: game.map, tile: game.TILE, players: game.players });
+            socket.emit("state", game.snapshot());
+        }
+    }
     broadcastLobby();
 
     socket.on("get lobby", () => socket.emit("lobby", lobbyList()));
@@ -226,6 +263,7 @@ io.on("connection", (socket) => {
         removeFromWaiting(username);
         if (me.gameId) finishGame(me.gameId, user.name);
         delete online[username];
+        if (activeTabs.get(username) === tab) activeTabs.delete(username);
         broadcastLobby();
     });
 });

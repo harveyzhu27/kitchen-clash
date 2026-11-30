@@ -359,12 +359,19 @@ class Game {
             teamScore: this.teamScore,
             target: this.target,
             orders: this.orders,
+            ordersMissed: this.ordersMissed,
+            cooking: Object.entries(this.tiles).some(([key, item]) => {
+                const [row, col] = key.split(",").map(Number);
+                return MAP[row][col] === "S" && item.kind === "ing" &&
+                       item.type === "meat" && item.state === "chopped";
+            }),
             tiles: this.tiles,
             messages: this.messages.filter(m => Date.now() - m.t < 2500).map(m => m.text),
             players: this.players.map(p => ({
                 username: p.username, name: p.name, color: p.color,
                 x: p.x, y: p.y, facing: p.facing, holding: p.holding,
-                cheat: p.cheat, points: p.stats.points
+                cheat: p.cheat, points: p.stats.points,
+                served: p.stats.served
             }))
         };
     }

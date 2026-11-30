@@ -69,7 +69,7 @@
         if (KEYMAP[k]) { keys[KEYMAP[k]] = true; sendMove(); e.preventDefault(); return; }
         if (e.repeat) return;
         if (k === "e") Socket.emit("interact");
-        else if (k === " ") { Socket.emit("chop"); e.preventDefault(); }
+        else if (k === " ") { Socket.playChop(); Socket.emit("chop"); e.preventDefault(); }
         else if (k === "c") Socket.emit("cheat");
     });
     document.addEventListener("keyup", (e) => {
@@ -81,6 +81,9 @@
     // ----- already signed in? -----
     Authentication.validate().then(json => {
         if (json.status === "success") enterLobby(json.user);
-        else UI.show("home-page");
+        else {
+            UI.show("home-page");
+            if (json.error && json.error.includes("already signed in")) $("signin-message").textContent = json.error;
+        }
     });
 })();
