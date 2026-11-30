@@ -9,10 +9,18 @@
   },
   "ashlie": {
     "name": "ashlie",
-    "games": 11,
-    "wins": 0,
-    "totalPoints": 126,
-    "bestPoints": 61,
+    "games": 12,
+    "wins": 1,
+    "totalPoints": 201,
+    "bestPoints": 75,
     "mvps": 3
+  },
+  "harvey": {
+    "name": "harvey",
+    "games": 1,
+    "wins": 1,
+    "totalPoints": 102,
+    "bestPoints": 102,
+    "mvps": 1
   }
 }

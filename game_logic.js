@@ -143,8 +143,9 @@ class Game {
     toggleCheat(username) {
         const p = this.player(username);
         if (!p) return;
-        p.cheat = !p.cheat;
-        this.toast(`${p.name} turned cheat mode ${p.cheat ? "ON" : "OFF"}`);
+        const enabled = !this.anyCheat();
+        for (const player of this.players) player.cheat = enabled;
+        this.toast(`${p.name} turned cheat mode ${enabled ? "ON" : "OFF"}`);
     }
 
     // E key: pick up / put down / combine / use crate, plates, trash, window

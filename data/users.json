@@ -14,5 +14,9 @@
   "bot": {
     "name": "bot",
     "password": "$argon2id$v=19$m=65536,t=3,p=4$My0MJO6qK1kALnfx0hJxdg$Q5zutmxBMwttN/Jo6LJ/K1RQmT3sdkcXn9XGwNYwRqQ"
+  },
+  "harvey": {
+    "name": "harvey",
+    "password": "$argon2id$v=19$m=65536,t=3,p=4$RhpVn7pRNiPcvPW+R8yIGQ$BQXqCUYB4ut5LuTb68S8TIx7NuOHrfPT0391xW7KqMo"
   }
 }
