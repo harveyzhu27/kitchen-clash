@@ -256,6 +256,9 @@ io.on("connection", (socket) => {
     socket.on("interact", withGame((game) => game.interact(username)));
     socket.on("chop", withGame((game) => game.chop(username)));
     socket.on("cheat", withGame((game) => game.toggleCheat(username)));
+    socket.on("finish shift", withGame((game) => {
+        if (game.finishShift(username)) finishGame(game.id, null);
+    }));
 
     socket.on("disconnect", () => {
         const me = online[username];

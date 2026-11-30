@@ -41,6 +41,7 @@ const UI = (function () {
         const t = Math.ceil(state.time);
         $("hud-time").textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
         $("hud-score").textContent = `Team ${state.teamScore} / ${state.target}`;
+        $("finish-shift").classList.toggle("hidden", state.teamScore < state.target);
         $("hud-players").innerHTML = state.players.map(p =>
             `<span style="color:${p.color}">${esc(p.name)}: ${p.points}</span>`).join("");
         $("orders").innerHTML = state.orders.map(o =>

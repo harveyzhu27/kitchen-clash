@@ -18,5 +18,9 @@
   "harvey": {
     "name": "harvey",
     "password": "$argon2id$v=19$m=65536,t=3,p=4$RhpVn7pRNiPcvPW+R8yIGQ$BQXqCUYB4ut5LuTb68S8TIx7NuOHrfPT0391xW7KqMo"
+  },
+  "yuki": {
+    "name": "yuki",
+    "password": "$argon2id$v=19$m=65536,t=3,p=4$X52NSGBl3ovUfkVRckDqyA$lTbBIEYqE6QuUNhvWVpy4MZFOtUOVu4KXJY7/xyJaCI"
   }
 }

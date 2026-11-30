@@ -94,6 +94,11 @@ class Game {
     // ---------- helpers ----------
     player(username) { return this.players.find(p => p.username === username); }
     anyCheat() { return this.players.some(p => p.cheat); }
+    finishShift(username) {
+        if (this.over || !this.player(username) || this.teamScore < this.target) return false;
+        this.over = true;
+        return true;
+    }
     tileAt(r, c) {
         if (r < 0 || r >= MAP.length || c < 0 || c >= MAP[0].length) return "#";
         return MAP[r][c];

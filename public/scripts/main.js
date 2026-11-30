@@ -51,6 +51,7 @@
         UI.show("lobby-page"); loadRankings(); Socket.emit("join queue");
     });
     $("home-button").addEventListener("click", () => { UI.show("lobby-page"); loadRankings(); });
+    $("finish-shift-button").addEventListener("click", () => Socket.emit("finish shift"));
 
     // ----- keyboard controls -----
     const keys = { up: false, down: false, left: false, right: false };

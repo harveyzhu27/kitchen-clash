@@ -206,7 +206,7 @@ const Renderer = (function () {
             ellipse(hx, hy + 3, 10, 5, '#293c3544'); drawItem(p.holding, hx, hy, 12);
         }
         ctx.font = '800 10px Outfit, sans-serif'; ctx.textAlign = 'center';
-        const title = p.name + (p.cheat ? ' ⚡' : '');
+        const title = p.name;
         const width = Math.min(130, ctx.measureText(title).width + 15);
         rounded(x - width / 2, y - 38, width, 14, 6, p.cheat ? '#ffe774' : '#fffdf4', '#7f8d79');
         ctx.fillStyle = '#263027'; ctx.fillText(title, x, y - 28);

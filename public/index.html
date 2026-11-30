@@ -24,7 +24,7 @@
             <div class="card guide-card">
                 <h2>How to play</h2>
                 <p>Kitchen Clash is a two-player <b>co-op</b> cooking game. You and your partner share one kitchen
-                    and have <b>3 minutes</b> to fill as many orders as you can. Reach the team target score to win!</p>
+                    and have <b>3 minutes</b> to fill as many orders as you can. Reach the team target score to win! Once you reach it, either chef can finish early or keep cooking for a higher score.</p>
                 <h3>Recipes</h3>
                 <div class="recipe-list">
                     <div class="recipe"><b>Salad</b><span>Chopped lettuce</span></div>
@@ -78,17 +78,21 @@
 
     <!-- ===== Game play page ===== -->
     <section id="game-page" class="page hidden">
-        <div id="cheat-banner" class="hidden"><strong>⚡ CHEAT MODE ACTIVE</strong><span>Instant cutting/cooking · no burning · frozen order timers</span><span><kbd>C</kbd> to turn off</span></div>
+        <div id="cheat-banner" class="hidden"><strong>CHEAT MODE ACTIVE</strong><span>Instant cutting/cooking · no burning · frozen order timers</span><span><kbd>C</kbd> to turn off</span></div>
         <div id="hud">
             <div class="hud-cell"><small>TIME LEFT</small><div id="hud-time">3:00</div></div>
             <div class="hud-cell hud-score-cell"><small>TEAM SCORE</small><div id="hud-score">Team 0 / 150</div></div>
             <div id="hud-players"></div>
         </div>
+        <div id="finish-shift" class="hidden" role="status">
+            <span>Target reached. Finish now or keep cooking for a higher score.</span>
+            <button id="finish-shift-button" type="button">Finish shift now</button>
+        </div>
         <div class="orders-heading"><span>ORDERS UP</span><small>Serve before the timer runs out</small></div>
         <div id="orders"></div>
         <div id="canvas-wrap">
             <canvas id="game-canvas"></canvas>
-            <div id="cheat-label" class="hidden">⚡ CHEAT ON</div>
+            <div id="cheat-label" class="hidden">CHEAT ON</div>
             <div id="toasts"></div>
         </div>
         <p class="hint">WASD/arrows move · E pick up/put down/serve · Space chop · C cheat</p>

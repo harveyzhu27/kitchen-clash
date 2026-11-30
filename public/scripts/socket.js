@@ -55,6 +55,7 @@ const Socket = (function () {
             previousServed = null;
             previousOrdersMissed = null;
             setSimmering(false);
+            document.getElementById("finish-shift").classList.add("hidden");
             UI.show("game-page");
         });
 
